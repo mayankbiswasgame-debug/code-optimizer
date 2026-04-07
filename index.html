@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><title>Code Optimizer</title>
+<style>
+body{background:#020617;color:#0ff;font-family:Arial;text-align:center}
+h1{text-shadow:0 0 10px #0ff}
+textarea{width:90%;height:140px;background:#000;color:#0ff;border:1px solid #0ff;margin:8px;padding:8px}
+button{padding:8px;margin:4px;background:transparent;color:#0ff;border:1px solid #0ff;cursor:pointer}
+button:hover{background:#0ff;color:#000}
+#stats{margin:10px}
+</style></head><body>
+
+<h1>⚡ Code Optimizer</h1>
+
+<textarea id="i" placeholder="Paste code..."></textarea><br>
+<button onclick="t(this)">🔁 Mode: Minify</button>
+<button onclick="r()">Optimize</button>
+<button onclick="c()">📋 Copy</button>
+<button onclick="d()">📄 Download</button>
+
+<textarea id="o" placeholder="Output..."></textarea>
+<div id="s"></div>
+
+<script>
+let m="minify";
+function t(b){m=m=="minify"?"beautify":"minify";b.innerText="🔁 Mode: "+(m=="minify"?"Minify":"Beautify")}
+function r(){
+let x=i.value;if(!x)return alert("Paste code");
+x=x.replace(/\/\*[\s\S]*?\*\/|\/\/.*/g,"");
+let y="";
+if(m=="minify"){
+y=x.split("\n").map(l=>l.trim().replace(/\s+/g," ")).filter(l=>l).join("\n");
+}else{
+let n=0;y=x.split("\n").map(l=>{
+l=l.trim();if(l.includes("}"))n--;
+let r="  ".repeat(Math.max(n,0))+l;
+if(l.includes("{"))n++;return r}).join("\n");
+}
+o.value=y;
+let a=new Blob([i.value]).size,b=new Blob([y]).size;
+s.innerHTML=`📦 ${a} → ⚡ ${b} | 🔥 ${((a-b)/a*100).toFixed(2)}% | Mode: ${m}`;
+}
+function c(){o.select();document.execCommand("copy")}
+function d(){let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([o.value]));a.download="optimized.txt";a.click()}
+</script>
+
+</body></html>
