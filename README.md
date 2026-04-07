@@ -58,7 +58,7 @@ You can use Code Optimizer Pro for the following
 
 Why should you optimize your code? To make your website work well and load fast you need to use a tool, like Code Optimizer Pro.
 
-I am planning to add more language for Minification and Beautification in future.
+I am planning to add more programming language for Minification and Beautification in future.
 
 DEMO 
 -> https://mayankbiswasgame-debug.github.io/code-optimizer/
